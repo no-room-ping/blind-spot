@@ -636,6 +636,11 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .rare-stat:nth-child(even):hover, .rare-stat:nth-child(even):focus-visible { transform: translateY(-8px) rotate(1.2deg); }
 .rare-stat > svg { transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: center; }
 .rare-stat:hover > svg, .rare-stat:focus-visible > svg { transform: scale(1.25) rotate(-10deg); }
+/* The two navy panels (survey figure, privacy at a glance) lift and tilt the same way; a smaller tilt because they are wide. */
+.stat-card, .policy-glance { transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 280ms ease; }
+.stat-card:hover, .stat-card:active, .policy-glance:hover, .policy-glance:active { transform: translateY(-8px) rotate(-0.7deg); box-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.55); }
+.policy-glance li svg { transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.policy-glance:hover li svg, .policy-glance:active li svg { transform: scale(1.2) rotate(-10deg); }
 /* Deck of cards: piled on the first card, then dealt out one by one with a springy landing when scrolled into view. */
 .rare-grid.deal-deck:not(.dealt) > * { transform: translate(var(--deal-x, 0), var(--deal-y, 0)) rotate(var(--deal-tilt, 0deg)); transition: transform 500ms ease; will-change: transform; }
 .rare-grid.deal-deck.dealt:not(.settled) > * { transform: none; transition: transform 720ms cubic-bezier(0.3, 1.45, 0.5, 1); transition-delay: var(--deal-delay, 0ms); box-shadow: var(--soft-shadow); }
@@ -901,6 +906,8 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
   .voice-dot, .voice-spin { animation: none; }
   .retro-phone.ringing, .retro-phone.ringing * { animation: none; }
   .rare-stat, .rare-stat > svg { transition: none; }
+  .stat-card, .policy-glance, .policy-glance li svg { transition: none; }
+  .stat-card:hover, .stat-card:active, .policy-glance:hover, .policy-glance:active, .policy-glance:hover li svg, .policy-glance:active li svg { transform: none; }
   .rare-stat:hover, .rare-stat:focus-visible, .rare-stat:hover > svg, .rare-stat:focus-visible > svg { transform: none; }
 }
 
