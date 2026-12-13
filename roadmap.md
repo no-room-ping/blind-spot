@@ -1,7 +1,7 @@
 # Blind Spot — current work
 - [x] Privacy Policy card badges act out their picture under the pointer (pin hops with a dot beneath, and so on).
 - [x] The six topic chips on the main page act out their word under the pointer (blinking eye, sound lines at the ear, and so on).
-- [x] Button sound plays instantly (soft, deep thock); logo heart floats away every few seconds; navy cards lift from the left.
+- [x] Button sound plays instantly (the owner's bell sound); logo heart floats away every few seconds; navy cards lift from the left.
 - [x] Every arrow steps forward in the direction it points while its link or button is pressed.
 - [x] 12.7% counts up from 0 when scrolled to; footer phone shakes like ringing with ⚡ sparks (silent).
 - [x] Home fact cards deal out like a deck with a springy landing and lift under the pointer; cozy soft note on every button.
