@@ -1155,7 +1155,7 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 }
 
 /* The gold line stays still like a wall; when the page opens, the words slide out from behind it, once. */
-.eyebrow { animation: words-from-wall 1100ms cubic-bezier(0.22, 0.8, 0.3, 1) 250ms both; }
+.eyebrow { animation: words-from-wall 1900ms cubic-bezier(0.3, 0.6, 0.3, 1) 300ms both; }
 [dir='rtl'] .eyebrow { animation-name: words-from-wall-rtl; }
 @keyframes words-from-wall {
   from { clip-path: inset(-4px calc(100% - 28px) -4px 0); }
