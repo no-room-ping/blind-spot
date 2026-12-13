@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, ShieldCheck, PenLine, Mic, ClipboardList, MapPin, LockKeyhole } from 'lucide-react';
+import { ArrowRight, ShieldCheck, PenLine, Mic, ClipboardList, MapPin, LockKeyhole, Volume2 } from 'lucide-react';
 import { useBlindSpot } from '@/components/blind-spot/shell';
 
 export const Route = createFileRoute('/privacy')({
@@ -20,12 +20,17 @@ function Privacy() {
     {
       icon: PenLine,
       title: t('Your typed observations', 'Aapki type ki hui observations', 'آپ کے ٹائپ کیے ہوئے مشاہدات'),
-      text: t('Stays on this device only. Never uploaded or saved, and cleared when you close the app. No account needed.', 'Sirf isi device par rehti hain. Na upload hoti hain na save, aur app band karne par mit jati hain. Account ki zaroorat nahi.', 'صرف اسی آلے پر رہتے ہیں۔ نہ اپ لوڈ ہوتے ہیں نہ محفوظ، اور ایپ بند کرنے پر مٹ جاتے ہیں۔ اکاؤنٹ کی ضرورت نہیں۔'),
+      text: t('Stays on this device unless you choose the read-aloud voice below. Never saved, and cleared when you close the app. No account needed.', 'Sirf isi device par rehti hain. Na upload hoti hain na save, aur app band karne par mit jati hain. Account ki zaroorat nahi.', 'صرف اسی آلے پر رہتے ہیں۔ نہ اپ لوڈ ہوتے ہیں نہ محفوظ، اور ایپ بند کرنے پر مٹ جاتے ہیں۔ اکاؤنٹ کی ضرورت نہیں۔'),
     },
     {
       icon: Mic,
       title: t('Optional voice typing', 'Marzi se voice typing', 'اختیاری صوتی ٹائپنگ'),
       text: t('Your recording leaves your device to be turned into text. It is not stored or logged. Type instead if you prefer not to send it.', 'Recording text mein badalnay ke liye device se bahar jati hai. Woh store ya log nahi hoti. Bhejna na chahein to type karein.', 'ریکارڈنگ متن میں بدلنے کے لیے آلے سے باہر جاتی ہے۔ وہ محفوظ یا لاگ نہیں ہوتی۔ بھیجنا نہ چاہیں تو ٹائپ کریں۔'),
+    },
+    {
+      icon: Volume2,
+      title: t('Optional read-aloud voice', 'Marzi se parh kar sunanay wali awaz', 'اختیاری پڑھ کر سنانے والی آواز'),
+      text: t('If you press “Read aloud in a calm voice”, the words on the handoff card leave your device to be turned into speech. They are not stored or logged. The audio stays in the open page until you save it yourself.', 'Agar aap “Narm awaz mein parh kar sunayein” dabayein to handoff card ke alfaaz awaz mein badalnay ke liye device se bahar jatay hain. Woh store ya log nahi hotay. Awaz khulay page mein rehti hai jab tak aap khud save na karein.', 'اگر آپ ”نرم آواز میں پڑھ کر سنائیں“ دبائیں تو ہینڈ آف کارڈ کے الفاظ آواز میں بدلنے کے لیے آلے سے باہر جاتے ہیں۔ وہ محفوظ یا لاگ نہیں ہوتے۔ آواز کھلے صفحے میں رہتی ہے جب تک آپ خود محفوظ نہ کریں۔'),
     },
     {
       icon: ClipboardList,
@@ -46,7 +51,7 @@ function Privacy() {
   const glance = [
     t('No account and no login.', 'Na account, na login.', 'نہ اکاؤنٹ، نہ لاگ اِن۔'),
     t('What you type stays on this device and is cleared when you close the app.', 'Jo aap type kartay hain woh isi device par rehta hai aur app band karne par mit jata hai.', 'جو آپ ٹائپ کرتے ہیں وہ اسی آلے پر رہتا ہے اور ایپ بند کرنے پر مٹ جاتا ہے۔'),
-    t('Only optional voice typing sends a recording out, and it is not stored.', 'Sirf marzi ki voice typing recording bahar bhejti hai, aur woh store nahi hoti.', 'صرف اختیاری صوتی ٹائپنگ ریکارڈنگ باہر بھیجتی ہے، اور وہ محفوظ نہیں ہوتی۔'),
+    t('Only optional voice typing and the optional read-aloud voice send anything out, and nothing is stored.', 'Sirf marzi ki voice typing aur marzi ki parhnay wali awaz kuch bahar bhejti hain, aur kuch store nahi hota.', 'صرف اختیاری صوتی ٹائپنگ اور اختیاری پڑھنے والی آواز کچھ باہر بھیجتی ہیں، اور کچھ محفوظ نہیں ہوتا۔'),
   ];
   return <main>
     <header className="policy-banner"><div className="wrap">

@@ -28,3 +28,14 @@ describe('Offline support', () => {
     expect(isOfflineAllowed('preview-v2--shop.example.com', '', false, true)).toBe(true);
   });
 });
+import { readAloudText, READ_ALOUD_MAX_CHARS } from '@/lib/read-aloud';
+describe('Read-aloud voice', () => {
+  it('sends the card lines exactly as written and nothing else', () => {
+    expect(readAloudText(['Observed by: Mother', '“My child cannot sit without support.”'])).toBe('Observed by: Mother\n“My child cannot sit without support.”');
+  });
+  it('refuses an empty or over-long card instead of cutting it', () => {
+    expect(readAloudText([])).toBeNull();
+    expect(readAloudText(['a'.repeat(READ_ALOUD_MAX_CHARS + 1)])).toBeNull();
+    expect(readAloudText(['a'.repeat(READ_ALOUD_MAX_CHARS)])).not.toBeNull();
+  });
+});

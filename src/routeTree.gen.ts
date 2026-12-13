@@ -15,6 +15,7 @@ import { Route as ClinicsRouteImport } from './routes/clinics'
 import { Route as ObservationRouteImport } from './routes/observation'
 import { Route as PrepRouteImport } from './routes/prep'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ApiReadAloudRouteImport } from './routes/api/read-aloud'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReadAloudRoute = ApiReadAloudRouteImport.update({
+  id: '/api/read-aloud',
+  path: '/api/read-aloud',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/observation': typeof ObservationRoute
   '/prep': typeof PrepRoute
   '/privacy': typeof PrivacyRoute
+  '/api/read-aloud': typeof ApiReadAloudRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/observation': typeof ObservationRoute
   '/prep': typeof PrepRoute
   '/privacy': typeof PrivacyRoute
+  '/api/read-aloud': typeof ApiReadAloudRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,12 +79,27 @@ export interface FileRoutesById {
   '/observation': typeof ObservationRoute
   '/prep': typeof PrepRoute
   '/privacy': typeof PrivacyRoute
+  '/api/read-aloud': typeof ApiReadAloudRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/clinics' | '/observation' | '/prep' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/clinics'
+    | '/observation'
+    | '/prep'
+    | '/privacy'
+    | '/api/read-aloud'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/clinics' | '/observation' | '/prep' | '/privacy'
+  to:
+    | '/'
+    | '/about'
+    | '/clinics'
+    | '/observation'
+    | '/prep'
+    | '/privacy'
+    | '/api/read-aloud'
   id:
     | '__root__'
     | '/'
@@ -85,6 +108,7 @@ export interface FileRouteTypes {
     | '/observation'
     | '/prep'
     | '/privacy'
+    | '/api/read-aloud'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +118,7 @@ export interface RootRouteChildren {
   ObservationRoute: typeof ObservationRoute
   PrepRoute: typeof PrepRoute
   PrivacyRoute: typeof PrivacyRoute
+  ApiReadAloudRoute: typeof ApiReadAloudRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/read-aloud': {
+      id: '/api/read-aloud'
+      path: '/api/read-aloud'
+      fullPath: '/api/read-aloud'
+      preLoaderRoute: typeof ApiReadAloudRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -150,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObservationRoute: ObservationRoute,
   PrepRoute: PrepRoute,
   PrivacyRoute: PrivacyRoute,
+  ApiReadAloudRoute: ApiReadAloudRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

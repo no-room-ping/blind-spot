@@ -1,9 +1,10 @@
 # Blind Spot — current work
+- [x] Calm, realistic female read-aloud voice on the handoff card, replayable offline once made, with a save-audio button.
+- [ ] Listen to the read-aloud voice in Urdu and Roman Urdu — waits on the owner; the sandbox cannot judge how it sounds.
 - [x] Caregiver's own after-visit notes box on the prep card; 30-Second Doctor View now lists what is not known yet.
 - [ ] Urdu/Roman Urdu wording of the after-visit notes label and help text — waits on a fluent reader.
 - [x] Handoff card (who noticed, who is taking the child), local phrase translator with four more phrases, 30-second doctor view with offline QR, first-visit checklist.
 - [ ] Review of the four new phrases (akar gaya, peechay reh gaya, dheela, tiktiki), their meaning options and English wording — waits on a fluent Urdu/Punjabi reader and a clinician.
-- [ ] Read-aloud on the handoff card — needs a try on a real phone; the sandbox has no built-in voices.
 - [x] Earlier navy theme restored; Privacy Policy page redesigned to match the other pages.
 - [x] Prep card gives "Words to start with" and an English line for the clinic.
 - [x] Prep card asks for allergies, current medicines, earlier check-ups, weight and sleep, one question at a time.
