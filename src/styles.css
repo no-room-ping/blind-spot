@@ -1141,3 +1141,15 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .handoff-voice audio { width: 100%; max-width: 420px; }
 .handoff-voice button:disabled { opacity: 0.6; cursor: default; }
 .handoff-voice .text-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font-size: 14px; text-align: start; }
+
+/* Arrows step forward in the direction they point while their link or button is pressed, then ease back. */
+:is(a, button) svg:is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right) { transition: translate 420ms cubic-bezier(0.3, 1.45, 0.5, 1), transform 180ms ease; }
+:is(a, button):active svg:is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right) { transition-duration: 70ms; transition-timing-function: ease-out; }
+:is(a, button):active svg.lucide-arrow-right { translate: 7px 0; }
+:is(a, button):active svg.lucide-arrow-left { translate: -7px 0; }
+[dir='rtl'] :is(a, button):active svg.lucide-arrow-right.flip-rtl { translate: -7px 0; }
+[dir='rtl'] :is(a, button):active svg.lucide-arrow-left.flip-rtl { translate: 7px 0; }
+:is(a, button):active svg.lucide-arrow-up-right { translate: 5px -5px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button):active svg:is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right) { translate: none; }
+}
