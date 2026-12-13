@@ -1153,3 +1153,27 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 @media (prefers-reduced-motion: reduce) {
   :is(a, button):active svg:is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right) { translate: none; }
 }
+
+/* The gold line beside a small heading draws itself in, rests, then swipes away, over and over. */
+.eyebrow::before { background: linear-gradient(var(--gold), var(--gold)) no-repeat left center / 100% 100%; animation: line-swipe 3.6s ease-in-out infinite; }
+[dir='rtl'] .eyebrow::before { transform: scaleX(-1); }
+@keyframes line-swipe {
+  0% { background-size: 0% 100%; background-position: left center; }
+  28% { background-size: 100% 100%; background-position: left center; }
+  72% { background-size: 100% 100%; background-position: right center; }
+  100% { background-size: 0% 100%; background-position: right center; }
+}
+/* The heart on the cover photo's label fills with gold and beats while the pointer is on it. */
+.cover-photo figcaption svg { transition: fill 220ms ease; transform-origin: center; }
+.cover-photo figcaption:is(:hover, :active) svg { fill: var(--gold); animation: caption-beat 900ms ease-in-out infinite; }
+@keyframes caption-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.35); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  60% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow::before { animation: none; }
+  .cover-photo figcaption:is(:hover, :active) svg { animation: none; }
+}
