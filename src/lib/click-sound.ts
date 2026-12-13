@@ -1,4 +1,4 @@
-// A short, soft bubble pop made on the device with the browser's own sound engine: no audio file, nothing downloaded or sent.
+// A short, elegant tap made on the device with the browser's own sound engine: no audio file, nothing downloaded or sent.
 let audio: AudioContext | null = null;
 
 export const CLICK_SOUND_SELECTOR = 'button, [role="button"], summary, a.primary-button, a.secondary-button, a.accent-button';
@@ -20,18 +20,31 @@ export function playClick() {
   if (!engine) return;
   try {
     const now = engine.currentTime;
-    // A soft bubble pop: one round tone that slides quickly upward and is gone, like a drop of water.
-    const tone = engine.createOscillator();
-    const volume = engine.createGain();
-    tone.type = 'sine';
-    tone.frequency.setValueAtTime(330, now);
-    tone.frequency.exponentialRampToValueAtTime(780, now + 0.07);
-    volume.gain.setValueAtTime(0.0001, now);
-    volume.gain.exponentialRampToValueAtTime(0.1, now + 0.004);
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-    tone.connect(volume).connect(engine.destination);
-    tone.start(now);
-    tone.stop(now + 0.12);
+    // An elegant tap: a tiny, soft touch with a faint clear ring behind it, quiet enough for a waiting room.
+    const touch = engine.createBufferSource();
+    const length = Math.floor(engine.sampleRate * 0.03);
+    const grain = engine.createBuffer(1, length, engine.sampleRate);
+    const samples = grain.getChannelData(0);
+    for (let i = 0; i < length; i++) samples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3);
+    touch.buffer = grain;
+    const soften = engine.createBiquadFilter();
+    soften.type = 'bandpass';
+    soften.frequency.setValueAtTime(1700, now);
+    soften.Q.setValueAtTime(0.9, now);
+    const touchVolume = engine.createGain();
+    touchVolume.gain.setValueAtTime(0.11, now);
+    touch.connect(soften).connect(touchVolume).connect(engine.destination);
+    touch.start(now);
+    const ring = engine.createOscillator();
+    const ringVolume = engine.createGain();
+    ring.type = 'sine';
+    ring.frequency.setValueAtTime(1046.5, now);
+    ringVolume.gain.setValueAtTime(0.0001, now);
+    ringVolume.gain.exponentialRampToValueAtTime(0.028, now + 0.003);
+    ringVolume.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    ring.connect(ringVolume).connect(engine.destination);
+    ring.start(now);
+    ring.stop(now + 0.15);
   } catch {
     // Sound is a nicety; a browser that refuses it must never break a button.
   }
