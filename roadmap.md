@@ -1,5 +1,5 @@
 # Blind Spot — current work
-- [x] Home fact cards deal out like a deck when scrolled to; soft click sound on every button.
+- [x] Home fact cards deal out like a deck with a springy landing and lift under the pointer; cozy soft note on every button.
 - [ ] Listen to the button sound and watch the card deal on a real phone — waits on the owner; the sandbox has no speakers.
 - [x] Calm, realistic female read-aloud voice on the handoff card, replayable offline once made, with a save-audio button.
 - [ ] Listen to the read-aloud voice in Urdu and Roman Urdu — waits on the owner; the sandbox cannot judge how it sounds.

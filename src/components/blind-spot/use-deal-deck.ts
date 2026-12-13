@@ -26,20 +26,30 @@ export function useDealDeck<T extends HTMLElement>() {
       });
     }
     measure();
+    let settle = 0;
     grid.classList.add('deal-deck');
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) grid.classList.add('dealt');
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+          grid.classList.add('dealt');
+          // Once the last card has landed, hand the cards back to their normal hover behaviour.
+          window.clearTimeout(settle);
+          settle = window.setTimeout(() => grid.classList.add('settled'), cards.length * 130 + 900);
+        }
         // Back below the screen: gather the pile again so it deals the next time the reader scrolls down to it.
-        else if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) grid.classList.remove('dealt');
+        else if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) {
+          window.clearTimeout(settle);
+          grid.classList.remove('dealt', 'settled');
+        }
       }
     }, {threshold: [0, 0.25]});
     observer.observe(grid);
     window.addEventListener('resize', measure);
     return () => {
       observer.disconnect();
+      window.clearTimeout(settle);
       window.removeEventListener('resize', measure);
-      grid.classList.remove('deal-deck', 'dealt');
+      grid.classList.remove('deal-deck', 'dealt', 'settled');
     };
   }, []);
   return ref;
