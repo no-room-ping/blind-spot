@@ -6,7 +6,7 @@ export const whatsappUrl = 'https://wa.me/';
 
 export type PrepInput = {language: Language; note: string; category: Category; history: number | null; timeline: number | null; age?: number | null; answers?: Answers; observedBy?: number | null; broughtBy?: number | null; visitNotes?: string};
 // The fixed label for the caregiver's own after-visit reminders. They are never a record of what the clinic decided.
-export const visitNotesLabel: Localized = ['Caregiver’s own notes after visit (not an official medical record or diagnosis)', 'Mulaqat ke baad caregiver ke apne notes (yeh sarkari medical record ya tashkhees nahi)', 'ملاقات کے بعد نگہداشت کرنے والے کے اپنے نوٹس (یہ سرکاری طبی ریکارڈ یا تشخیص نہیں)'];
+export const visitNotesLabel: Localized = ['Caregiver’s own notes after visit (not an official medical record or diagnosis)', 'Mulaqat ke baad caregiver ke apne notes (yeh baqaida medical record ya tashkhees nahi)', 'ملاقات کے بعد نگہداشت کرنے والے کے اپنے نوٹس (یہ باضابطہ طبی ریکارڈ یا تشخیص نہیں)'];
 export const VISIT_NOTES_MAX = 1000;
 // A QR above this size is too dense to scan from a phone screen.
 export const QR_MAX_BYTES = 1800;
