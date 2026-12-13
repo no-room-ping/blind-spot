@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useRef, type ReactNode, type TouchEvent } from 'react';
 import { Link, useRouterState, useHydrated } from '@tanstack/react-router';
-import { ShieldCheck, TriangleAlert, ArrowUpRight, Globe, LockKeyhole, Check, Phone, ChevronUp, ChevronDown } from 'lucide-react';
+import { ShieldCheck, TriangleAlert, ArrowUpRight, Globe, LockKeyhole, Check, Phone, ChevronUp } from 'lucide-react';
 import { registerOffline } from '@/lib/pwa-register';
 import { BrandLogo } from '@/components/blind-spot/brand-logo';
 import { RetroPhone } from '@/components/blind-spot/retro-phone';
@@ -43,7 +43,7 @@ function SafetyNotice() {
         <ShieldCheck size={20}/>
         {open ? <p id="safety-message">{localize(safety, language)}</p> : <p id="safety-message" className="safety-collapsed-label">{label}</p>}
         <button type="button" className="safety-toggle" aria-expanded={open} aria-controls="safety-message" aria-label={open ? t('Hide safety notice', 'Safety notice chhupayein', 'حفاظتی نوٹس چھپائیں') : t('Show safety notice', 'Safety notice dikhayein', 'حفاظتی نوٹس دکھائیں')} onClick={() => setOpen(value => !value)}>
-          {open ? <ChevronUp size={17}/> : <ChevronDown size={17}/>}
+          <ChevronUp size={17}/>
         </button>
       </div>
     </section>
