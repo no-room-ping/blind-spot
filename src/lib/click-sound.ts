@@ -1,4 +1,4 @@
-// A short, playful two-note chime made on the device with the browser's own sound engine: no audio file, nothing downloaded or sent.
+// A short, soft bubble pop made on the device with the browser's own sound engine: no audio file, nothing downloaded or sent.
 let audio: AudioContext | null = null;
 
 export const CLICK_SOUND_SELECTOR = 'button, [role="button"], summary, a.primary-button, a.secondary-button, a.accent-button';
@@ -20,30 +20,18 @@ export function playClick() {
   if (!engine) return;
   try {
     const now = engine.currentTime;
-    const warmth = engine.createBiquadFilter();
-    warmth.type = 'lowpass';
-    warmth.frequency.setValueAtTime(2400, now);
-    warmth.connect(engine.destination);
-    // Two quick rising notes, like a tap on a small wooden xylophone. Each starts at once and fades fast.
-    for (const [pitch, delay, loudness] of [[587.33, 0, 0.07], [880, 0.055, 0.055]] as const) {
-      const start = now + delay;
-      const volume = engine.createGain();
-      volume.gain.setValueAtTime(0.0001, start);
-      volume.gain.exponentialRampToValueAtTime(loudness, start + 0.004);
-      volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.2);
-      volume.connect(warmth);
-      // The note plus a quieter one two octaves up gives the bright, woody colour.
-      for (const [multiple, level] of [[1, 1], [4, 0.18]] as const) {
-        const tone = engine.createOscillator();
-        const part = engine.createGain();
-        tone.type = 'sine';
-        tone.frequency.setValueAtTime(pitch * multiple, start);
-        part.gain.setValueAtTime(level, start);
-        tone.connect(part).connect(volume);
-        tone.start(start);
-        tone.stop(start + 0.22);
-      }
-    }
+    // A soft bubble pop: one round tone that slides quickly upward and is gone, like a drop of water.
+    const tone = engine.createOscillator();
+    const volume = engine.createGain();
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(330, now);
+    tone.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+    volume.gain.setValueAtTime(0.0001, now);
+    volume.gain.exponentialRampToValueAtTime(0.1, now + 0.004);
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    tone.connect(volume).connect(engine.destination);
+    tone.start(now);
+    tone.stop(now + 0.12);
   } catch {
     // Sound is a nicety; a browser that refuses it must never break a button.
   }
