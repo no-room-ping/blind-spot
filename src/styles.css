@@ -241,6 +241,20 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px sol
 .brand-logo { display: inline-flex; align-items: center; gap: 11px; }
 .brand-symbol { width: 39px; height: 39px; color: var(--primary); }
 .brand-heart { fill: var(--gold); stroke: none; }
+/* Every few seconds the heart floats up out of the speech bubble and a new one pops in. */
+.brand-symbol { overflow: visible; }
+.brand-heart { transform-box: fill-box; transform-origin: center; animation: heart-fly 7s ease-in-out 3s infinite; }
+@keyframes heart-fly {
+  0%, 8% { transform: none; opacity: 1; }
+  14% { transform: translateY(1px) scale(1.18); opacity: 1; }
+  30% { transform: translate(5px, -16px) rotate(14deg) scale(0.95); opacity: 1; }
+  46% { transform: translate(-3px, -34px) rotate(-12deg) scale(0.75); opacity: 0.7; }
+  58% { transform: translate(6px, -50px) rotate(16deg) scale(0.5); opacity: 0; }
+  59% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(0); opacity: 1; }
+  80% { transform: scale(1.25); opacity: 1; }
+  88%, 100% { transform: none; opacity: 1; }
+}
 .brand-name { font-family: var(--font-sans); font-size: 23px; font-weight: 700; letter-spacing: -0.035em; }
 .main-nav { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
 .main-nav a { position: relative; padding: 10px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); white-space: nowrap; }
@@ -638,7 +652,7 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .rare-stat:hover > svg, .rare-stat:focus-visible > svg { transform: scale(1.25) rotate(-10deg); }
 /* The two navy panels (survey figure, privacy at a glance) lift and tilt the same way; a smaller tilt because they are wide. */
 .stat-card, .policy-glance { transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 280ms ease; }
-.stat-card:hover, .stat-card:active, .policy-glance:hover, .policy-glance:active { transform: translateY(-8px) rotate(-0.7deg); box-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.55); }
+.stat-card:hover, .stat-card:active, .policy-glance:hover, .policy-glance:active { transform: translateY(-8px) rotate(0.7deg); box-shadow: 0 24px 44px -18px rgb(0 0 0 / 0.55); }
 .policy-glance li svg { transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .policy-glance:hover li svg, .policy-glance:active li svg { transform: scale(1.2) rotate(-10deg); }
 /* Deck of cards: piled on the first card, then dealt out one by one with a springy landing when scrolled into view. */
@@ -904,6 +918,7 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }
   .voice-dot, .voice-spin { animation: none; }
+  .brand-heart { animation: none; }
   .retro-phone.ringing, .retro-phone.ringing * { animation: none; }
   .rare-stat, .rare-stat > svg { transition: none; }
   .stat-card, .policy-glance, .policy-glance li svg { transition: none; }

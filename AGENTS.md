@@ -54,4 +54,4 @@ use the editor.
 - Build the doctor's question list only with `createDoctorQuestions` in src/lib/prep-summary.ts, so the card, text export, QR and doctor view always show the same questions.
 - Keep the caregiver's after-visit notes in the root context like the observation, under the fixed `visitNotesLabel` with the pending-review badge, in the full text export only (never the QR or doctor view), and run no matching on them, so they stay private reminders and never read as a clinical record.
 - Deal the home fact cards only via `useDealDeck` (class added after load), so they stay readable without scripts.
-- Play the button sound only from src/lib/click-sound.ts with a device-made tone, so it works offline.
+- Play the button sound only from src/lib/click-sound.ts with a device-made tone on mouse press (tap/keyboard on click), so it works offline and is never late.
