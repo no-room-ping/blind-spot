@@ -1,4 +1,5 @@
 # Blind Spot — current work
+- [x] How it works: the round icons on the three steps and six rule cards act out their picture under the pointer.
 - [x] Privacy Policy card badges act out their picture under the pointer (pin hops with a dot beneath, and so on).
 - [x] The six topic chips on the main page act out their word under the pointer (blinking eye, sound lines at the ear, and so on).
 - [x] Button sound removed at the owner's request; logo heart floats away every few seconds; navy cards lift from the left.
