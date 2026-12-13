@@ -22,7 +22,7 @@ function Home() {
   const {t} = useBlindSpot();
   const deck = useDealDeck<HTMLDivElement>();
   const stat = useCountUp<HTMLDivElement>(12.7, 1);
-  const domains = [{icon:Eye,label:t('Seeing','Dekhna','دیکھنا')},{icon:Ear,label:t('Hearing','Sunna','سننا')},{icon:PersonStanding,label:t('Walking','Chalna','چلنا')},{icon:Brain,label:t('Remembering','Yaad rakhna','یاد رکھنا')},{icon:HandHeart,label:t('Self-care','Apni dekh bhaal','اپنی دیکھ بھال')},{icon:MessagesSquare,label:t('Communication','Baat cheet','بات چیت')}];
+  const domains = [{kind:'seeing',icon:Eye,label:t('Seeing','Dekhna','دیکھنا')},{kind:'hearing',icon:Ear,label:t('Hearing','Sunna','سننا')},{kind:'walking',icon:PersonStanding,label:t('Walking','Chalna','چلنا')},{kind:'remembering',icon:Brain,label:t('Remembering','Yaad rakhna','یاد رکھنا')},{kind:'selfcare',icon:HandHeart,label:t('Self-care','Apni dekh bhaal','اپنی دیکھ بھال')},{kind:'talking',icon:MessagesSquare,label:t('Communication','Baat cheet','بات چیت')}];
   return (
     <main className="cover">
       <section className="wrap cover-hero">
@@ -78,7 +78,7 @@ function Home() {
             </div>
             <div className="stat-card"><div className="stat-number" ref={stat.ref}><span className="sr-only">{stat.final}%</span><bdi dir="ltr" aria-hidden="true">{stat.text}</bdi><span className="stat-percent" aria-hidden="true">%</span></div><p>{t('of children aged 24–59 months have a functional difficulty in at least one of six areas.','24–59 mahinay ke bachon mein se itnay bachon mein kam az kam aik functional mushkil report hui.','۲۴–۵۹ ماہ کے بچوں میں سے اتنے بچوں میں کم از کم ایک عملی مشکل رپورٹ ہوئی۔')}</p><a href={sourceUrl} target="_blank" rel="noreferrer">{t('National Nutrition Survey 2018 · Key Findings Report','National Nutrition Survey 2018 · Key Findings Report','قومی غذائی سروے ۲۰۱۸ · کلیدی نتائج رپورٹ')}<ArrowUpRight size={14}/></a></div>
           </div>
-          <div className="headline-domains">{domains.map(d => <span key={d.label}><d.icon size={18}/>{d.label}</span>)}</div>
+          <div className="headline-domains">{domains.map(d => <span key={d.kind} className={`domain-${d.kind}`}>{d.kind === 'hearing' && <i className="sound-lines" aria-hidden="true"><b/><b/><b/></i>}<d.icon size={18}/>{d.label}</span>)}</div>
           <p className="headline-note">{t('Population-level context, not a prediction about your child.','Yeh abaadi ka pas-e-manzar hai, aapke bachay ke bare mein peshgoi nahi.','یہ آبادی کا پس منظر ہے، آپ کے بچے کے بارے میں پیش گوئی نہیں۔')}</p>
         </div>
       </section>

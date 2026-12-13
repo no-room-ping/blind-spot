@@ -1,4 +1,5 @@
 # Blind Spot — current work
+- [x] The six topic chips on the main page act out their word under the pointer (blinking eye, sound lines at the ear, and so on).
 - [x] Button chime plays instantly (two playful notes); logo heart floats away every few seconds; navy cards lift from the left.
 - [x] 12.7% counts up from 0 when scrolled to; footer phone shakes like ringing with ⚡ sparks (silent).
 - [x] Home fact cards deal out like a deck with a springy landing and lift under the pointer; cozy soft note on every button.
