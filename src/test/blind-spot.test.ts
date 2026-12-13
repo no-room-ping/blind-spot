@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { normalizeText, matchTopic, hasUrgentWords, urgentKeywords, canCreatePrep, emergencyContacts, findUrgentWords, findAmbiguous, isOutOfScope, findSpellingSuggestions, applyCorrection, findConditionNames } from '@/lib/blind-spot';
+describe('Blind Spot non-diagnostic local rules',()=>{
+ it.each([['Rescue','1122'],['Edhi Ambulance','115'],['Chhipa Ambulance','1020']])('dials the requested number for %s',(name,number)=>{
+   const contact = emergencyContacts.find(item => item.name[0] === name);
+   expect(contact?.number).toBe(number);
+   expect(contact?.href).toBe(`tel:${number}`);
+ });
+ it('normalizes repeated vowels and trailing ey',()=>expect(normalizeText('BAAITH ee oo parey')).toBe('baith i u pare'));
+ it.each(['baith','bathney','beth','bait','sitting','kamzori','بیٹھ','کمزور'])('matches motor example for %s',word=>expect(matchTopic(word,'auto')?.exampleId).toBe('sitting_difficulty_example'));
+ it.each(['bol','bhol','feeding','کھانا','نگل'])('matches speech or feeding for %s',word=>expect(matchTopic(word,'auto')?.id).toBe('speech'));
+ it.each(['nazar','nazr','eyes','دیکھ','نظر'])('matches vision for %s',word=>expect(matchTopic(word,'auto')?.id).toBe('vision'));
+ it('does not match short English words inside unrelated words',()=>expect(matchTopic('A visitor brought cheese','auto')).toBeUndefined());
+ it('keeps unmatched observations general',()=>expect(matchTopic('Something changed','auto')).toBeUndefined());
+ it.each(['hearing','sunna','آواز'])('matches hearing for %s',word=>expect(matchTopic(word,'auto')?.id).toBe('hearing'));
+ it.each(['remember','yaad','یاد'])('matches remembering for %s',word=>expect(matchTopic(word,'auto')?.id).toBe('cognitive'));
+ it.each(['dressing','kapray','کپڑے','self care'])('matches self-care for %s',word=>expect(matchTopic(word,'auto')?.id).toBe('selfcare'));
+ it('respects selected category without inferring a condition',()=>expect(matchTopic('nazar','motor')?.id).toBe('motor'));
+ it.each(urgentKeywords)('shows urgent safety gate for %s',word=>expect(hasUrgentWords(`My child ${word}`)).toBe(true));
+ it('checks Urdu spaced urgent phrases',()=>expect(hasUrgentWords('بچہ بے ہوش ہے')).toBe(true));
+ it('does not raise a flag for a calm motor example',()=>expect(hasUrgentWords('Mera bacha bathney mein mushkil mehsoos karta hai.')).toBe(false));
+ it('requires a nonempty observation for prep',()=>{expect(canCreatePrep('   ')).toBe(false);expect(canCreatePrep('I noticed a change.')).toBe(true);});
+ it.each(['saans','sans','breathing','seizures','fits','fainted','unconscious','heavy bleeding','turning blue','neela'])('stops the flow for the danger sign %s',word=>expect(hasUrgentWords(`Mera bacha ${word}`)).toBe(true));
+ it('shows the caregiver the exact words that caused the stop',()=>expect(findUrgentWords('Bachay ko Saans lene mein mushkil, rang neela.')).toEqual(['Saans','neela']));
+ it('keeps an unclear phrase exactly as typed and does not match a topic from it',()=>{const found=findAmbiguous('Kal uska Karaka nikal gaya');expect(found[0]?.phrase).toBe('Karaka nikal gaya');expect(matchTopic('Kal uska Karaka nikal gaya','auto')).toBeUndefined();});
+ it('never asks the caregiver to twist, pull or test the child',()=>{const item=findAmbiguous('karaka nikal gaya')[0];const text=[...(item?.question??[]),...(item?.options??[]).flat()].join(' ').toLowerCase();expect(text).not.toMatch(/twist|pull|press|bend|try to|ghuma|kheench|daba/);expect(item?.hint?.[0]).toContain('do not need to touch, test or move');});
+ it('calls a short fever and cough out of scope even when an area was picked',()=>{expect(isOutOfScope('2-3 din se bukhar aur khansi hai','auto')).toBe(true);expect(isOutOfScope('2-3 din se bukhar aur khansi hai','motor')).toBe(true);});
+ it('does not call a note out of scope when it also describes a functional difficulty',()=>expect(isOutOfScope('Bukhar ke baad se baith nahi pata','auto')).toBe(false));
+ it.each([['arm tute gaya hai','tute gaya'],['dil ki dharkan bhot slow ho gai hai normal say','dharkan'],['uski haddi toot gayi','haddi toot'],['heart beat is very slow','heart'],['bachay ne zeher pi liya','zeher'],['haath jal gaya','jal gaya']])('stops the flow for the note "%s"',(note,word)=>expect(findUrgentWords(note)).toContain(word));
+ it.each(['Woh dubara baith nahi pata','Uska tutor kehta hai woh bhool jata hai','Mera bacha bathney mein mushkil mehsoos karta hai.'])('does not stop the flow for the calm note "%s"',note=>expect(hasUrgentWords(note)).toBe(false));
+ it.each([['dil ki dharkan bhot slow ho gai hai normal say',['dharkan','slow']],['heart is beating very fast than normal',['heart','fast']],['bukhar bohat tez hai',['bukhar','bohat tez']],['temperature 104 hai',['temperature','104']]])('names the sign and the change for "%s"',(note,words)=>expect(findUrgentWords(note)).toEqual(expect.arrayContaining(words)));
+ it.each(['Woh bohat slow chalta hai','halka bukhar hai','He is a fast learner'])('does not stop for a change word without a danger sign: "%s"',note=>expect(hasUrgentWords(note)).toBe(false));
+ it.each([['uska arm fractur hai','fractur','fracture'],['doctor ne thalasemia kaha','thalasemia','thalassemia'],['musclar dystrofy','dystrofy','dystrophy']])('offers a spelling correction for "%s"',(note,typed,suggestion)=>expect(findSpellingSuggestions(note)).toContainEqual({typed,suggestion}));
+ it.each(['He likes feeding and bathing','thalassemia','My child cannot sit','fractured arm'])('offers no correction for "%s"',note=>expect(findSpellingSuggestions(note)).toEqual([]));
+ it('changes only the accepted word and nothing else in the note',()=>expect(applyCorrection('Uska arm fractur hai, fractur.','fractur','fracture')).toBe('Uska arm fracture hai, fracture.'));
+ it('lists a condition name exactly as the caregiver wrote it',()=>expect(findConditionNames('Doctor ne Thalassemia major kaha tha')).toEqual(['Thalassemia']));
+});
+describe('Eyesight words',()=>{
+ it.each(['Woh sirf dheere chalta hai','Thori si der'])('does not guess eyesight from the everyday word in "%s"',note=>expect(matchTopic(note,'auto')?.id).not.toBe('vision'));
+ it.each(['My child cannot see well','He does not see properly'])('still matches eyesight for "%s"',note=>expect(matchTopic(note,'auto')?.id).toBe('vision'));
+});

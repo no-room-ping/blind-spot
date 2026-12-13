@@ -1,0 +1,39 @@
+# Blind Spot — current work
+- [x] Handoff card (who noticed, who is taking the child), local phrase translator with four more phrases, 30-second doctor view with offline QR, first-visit checklist.
+- [ ] Review of the four new phrases (akar gaya, peechay reh gaya, dheela, tiktiki), their meaning options and English wording — waits on a fluent Urdu/Punjabi reader and a clinician.
+- [ ] Read-aloud on the handoff card — needs a try on a real phone; the sandbox has no built-in voices.
+- [x] Earlier navy theme restored; Privacy Policy page redesigned to match the other pages.
+- [x] Prep card gives "Words to start with" and an English line for the clinic.
+- [x] Prep card asks for allergies, current medicines, earlier check-ups, weight and sleep, one question at a time.
+- [x] Unclear local phrases kept as written and asked about; out-of-scope notice for short common illness; urgent words stop the flow before the card.
+- [x] Rare-disease background with sources on the main page; careful-rules section on How it works.
+- [ ] Review of the new unclear-phrase list and its meaning options, and the new Urdu/Roman Urdu wording — waits on a fluent reader and a clinician.
+- [x] Refine the phone layout, downward cards, menu highlighting and privacy-page typography.
+- [x] Check pointer, tap and selected menu states, plus English and Urdu phone layouts.
+- [x] Add a privacy-policy and copyright footer using the Blind Spot care mark.
+- [x] Reduce the main photo and arrange the three quick links like a stairway.
+- [x] Check the revised layout and privacy link at desktop and phone sizes.
+- [x] Simplify clinic cards without removing contact or map details.
+- [x] Make the safety notice control a plain arrow with no circular highlight.
+- [x] Move the survey/headline information from How it works to the main page only.
+- [x] Professional, less crowded header and page spacing.
+- [x] Replace the logo with the chosen heart-and-speech care mark and keep the brand link on the home page.
+- [x] Collapsible safety message with a small swipe-up control.
+- [x] Recheck all six official clinic portals, contacts and Google Maps destinations.
+- [x] Add richer clinic helplines, email/contact details and in-page map access.
+- [x] Improve the directory notice, mobile footer and observation category grid.
+- [x] Make the How it works example card complete and easy to understand.
+- [x] Export an updated Urdu/Roman Urdu human-review sheet (v5).
+- [x] Run focused tests and verify the main caregiver flow in the preview.
+- [ ] Fluent native Urdu/Roman Urdu review — waits on a fluent reader; v5 workbook is ready, and the new privacy-policy wording also needs review.
+- [ ] Phone verification of lines, departments and OPD timings — waits on the owner or a helper calling.
+- [ ] Embedded Google Maps rendering check — needs the owner's preview; live Maps checks are unsupported in the sandbox.
+- [ ] Live offline/install testing — works only on the published site.
+- [x] Urdu and Roman Urdu wording pass, plus a side-by-side review sheet for a fluent reader (v5 predates the privacy-policy page).
+- [x] Offline and install support (works only on the published site).
+- [x] QR of the prep card text, made on the device.
+- [x] Voice typing; nothing stored.
+- [x] Clinic directory for Karachi, from each place's own website. Not phone-verified — waits on the owner or a helper calling the numbers.
+- [x] Hospital-portal look with a main page, top menu and photos.
+- [x] Urgent words stop the form at once; unclear phrases get their own question card; short common illness gets a clear out-of-scope panel. All three checked live on desktop and phone sizes.
+- [ ] Publish — waits on the owner's go-ahead.

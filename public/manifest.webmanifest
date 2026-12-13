@@ -1,0 +1,16 @@
+{
+  "name": "Blind Spot — Doctor Visit Prep",
+  "short_name": "Blind Spot",
+  "description": "Organize caregiver observations in Roman Urdu, Urdu or English before a doctor visit.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#16294D",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
