@@ -629,6 +629,9 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .rare-stat.accent p, .rare-stat.accent small { color: color-mix(in oklch, var(--primary-foreground) 88%, transparent); }
 .rare-stat.accent > svg { color: var(--gold); }
 .rare-note { margin-top: 20px; font-size: 14px; color: var(--muted-foreground); }
+/* Deck of cards: piled on the first card, then dealt out one by one when scrolled into view. */
+.rare-grid.deal-deck > * { transform: translate(var(--deal-x, 0), var(--deal-y, 0)) rotate(var(--deal-tilt, 0deg)); transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.rare-grid.deal-deck.dealt > * { transform: none; transition-delay: var(--deal-delay, 0ms); }
 .principles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .principle-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--soft-shadow); }
 .principle-card > svg { box-sizing: content-box; padding: 12px; border-radius: 50%; background: var(--primary); color: var(--gold); margin-bottom: 18px; }

@@ -1,4 +1,6 @@
 # Blind Spot — current work
+- [x] Home fact cards deal out like a deck when scrolled to; soft click sound on every button.
+- [ ] Listen to the button sound and watch the card deal on a real phone — waits on the owner; the sandbox has no speakers.
 - [x] Calm, realistic female read-aloud voice on the handoff card, replayable offline once made, with a save-audio button.
 - [ ] Listen to the read-aloud voice in Urdu and Roman Urdu — waits on the owner; the sandbox cannot judge how it sounds.
 - [x] Caregiver's own after-visit notes box on the prep card; 30-Second Doctor View now lists what is not known yet.

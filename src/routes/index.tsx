@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, LockKeyhole, Heart, PenLine, MapPin, BookOpen, Eye, Ear, PersonStanding, Brain, HandHeart, MessagesSquare, Globe2, Baby, Dna, Database } from 'lucide-react';
 import { useBlindSpot } from '@/components/blind-spot/shell';
+import { useDealDeck } from '@/components/blind-spot/use-deal-deck';
 import { sourceUrl, headlineSourceUrl, whoRareUrl, eurordisRareUrl, dawnRegistryUrl } from '@/lib/blind-spot';
 import coverPhoto from '@/assets/home-cover.asset.json';
 
@@ -18,6 +19,7 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const {t} = useBlindSpot();
+  const deck = useDealDeck<HTMLDivElement>();
   const domains = [{icon:Eye,label:t('Seeing','Dekhna','دیکھنا')},{icon:Ear,label:t('Hearing','Sunna','سننا')},{icon:PersonStanding,label:t('Walking','Chalna','چلنا')},{icon:Brain,label:t('Remembering','Yaad rakhna','یاد رکھنا')},{icon:HandHeart,label:t('Self-care','Apni dekh bhaal','اپنی دیکھ بھال')},{icon:MessagesSquare,label:t('Communication','Baat cheet','بات چیت')}];
   return (
     <main className="cover">
@@ -53,7 +55,7 @@ function Home() {
             <h2 id="rare-heading">{t('Rare conditions are hard to name. The first visit should not be.','Nayaab bimariyon ka naam mushkil se milta hai. Pehli mulaqat mushkil nahi honi chahiye.','نایاب بیماریوں کا نام مشکل سے ملتا ہے۔ پہلی ملاقات مشکل نہیں ہونی چاہیے۔')}</h2>
             <p>{t('Parents describe what they see at home in everyday Urdu or Roman Urdu. Hospital departments and rare-disease papers use formal clinical terms. Blind Spot keeps your own words and arranges them into a plain summary of what you reported and what is still unknown, ready for a first specialist visit. It does not diagnose, predict a disease or replace a doctor.','Walidain ghar mein jo dekhtay hain usay rozmarrah ki Urdu ya Roman Urdu mein batatay hain. Hospital ke shobay aur nayaab bimariyon ki tehreerein rasmi tibbi alfaaz istemal karti hain. Blind Spot aapke apne alfaaz mehfooz rakhta hai aur unhein aik saada khulasay mein tarteeb deta hai: aap ne kya bataya aur kya abhi maloom nahi — pehli specialist mulaqat ke liye. Yeh na tashkhees karta hai, na kisi bimari ki peshgoi, na doctor ki jagah leta hai.','والدین گھر میں جو دیکھتے ہیں اسے روزمرہ کی اردو یا رومن اردو میں بتاتے ہیں۔ ہسپتال کے شعبے اور نایاب بیماریوں کی تحریریں رسمی طبی اصطلاحات استعمال کرتی ہیں۔ بلائنڈ اسپاٹ آپ کے اپنے الفاظ محفوظ رکھتا ہے اور انہیں ایک سادہ خلاصے میں ترتیب دیتا ہے: آپ نے کیا بتایا اور کیا ابھی معلوم نہیں — پہلی ماہرانہ ملاقات کے لیے۔ یہ نہ تشخیص کرتا ہے، نہ کسی بیماری کی پیش گوئی، نہ ڈاکٹر کی جگہ لیتا ہے۔')}</p>
           </div>
-          <div className="rare-grid">
+          <div className="rare-grid" ref={deck}>
             <a className="rare-stat" href={whoRareUrl} target="_blank" rel="noreferrer"><Globe2 size={22}/><strong><bdi dir="ltr">300M+</bdi></strong><p>{t('people worldwide live with a rare disease.','log duniya bhar mein kisi nayaab bimari ke saath jee rahe hain.','لوگ دنیا بھر میں کسی نایاب بیماری کے ساتھ جی رہے ہیں۔')}</p><small>{t('World Health Organization, 24 May 2025','World Health Organization, 24 May 2025','عالمی ادارۂ صحت، ۲۴ مئی ۲۰۲۵')}<ArrowUpRight size={13}/></small></a>
             <a className="rare-stat" href={whoRareUrl} target="_blank" rel="noreferrer"><Baby size={22}/><strong><bdi dir="ltr">7,000+</bdi></strong><p>{t('rare diseases are known, and most of them begin in childhood.','nayaab bimariyan maloom hain, aur in mein se zyada tar bachpan mein shuru hoti hain.','نایاب بیماریاں معلوم ہیں، اور ان میں سے زیادہ تر بچپن میں شروع ہوتی ہیں۔')}</p><small>{t('World Health Organization, 24 May 2025','World Health Organization, 24 May 2025','عالمی ادارۂ صحت، ۲۴ مئی ۲۰۲۵')}<ArrowUpRight size={13}/></small></a>
             <a className="rare-stat" href={eurordisRareUrl} target="_blank" rel="noreferrer"><Dna size={22}/><strong><bdi dir="ltr">72%</bdi></strong><p>{t('of rare diseases are genetic.','nayaab bimariyan genetic hoti hain.','نایاب بیماریاں جینیاتی ہوتی ہیں۔')}</p><small>{t('EURORDIS and Orphanet, 2019','EURORDIS aur Orphanet, 2019','یورورڈس اور آرفانیٹ، ۲۰۱۹')}<ArrowUpRight size={13}/></small></a>
