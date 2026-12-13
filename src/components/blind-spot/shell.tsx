@@ -2,7 +2,6 @@ import { createContext, useContext, useState, useEffect, useRef, type ReactNode,
 import { Link, useRouterState, useHydrated } from '@tanstack/react-router';
 import { ShieldCheck, TriangleAlert, ArrowUpRight, Globe, LockKeyhole, Check, Phone, ChevronUp, ChevronDown } from 'lucide-react';
 import { registerOffline } from '@/lib/pwa-register';
-import { listenForButtonClicks } from '@/lib/click-sound';
 import { BrandLogo } from '@/components/blind-spot/brand-logo';
 import { RetroPhone } from '@/components/blind-spot/retro-phone';
 import { sourceUrl, headlineSourceUrl, whoRareUrl, eurordisRareUrl, dawnRegistryUrl, localize, safety, emergency, emergencyContacts, emergencyContactsSource, hasUrgentWords, type Language, type Category, type Answer, type Answers } from '@/lib/blind-spot';
@@ -22,7 +21,6 @@ export function BlindSpotProvider({children}: {children: ReactNode}) {
   const [visitNotes,setVisitNotes] = useState('');
   const [answers,setAnswers] = useState<Answers>({}); const setAnswer = (id: string, answer: Answer) => setAnswers(all => ({...all, [id]: answer}));
   useEffect(() => { void registerOffline(); },[]);
-  useEffect(() => listenForButtonClicks(),[]);
   useEffect(() => {document.documentElement.lang = language === 'roman' ? 'ur-Latn' : language; document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr';},[language]);
   return <Context.Provider value={{language,setLanguage,note,setNote,category,setCategory,history,setHistory,timeline,setTimeline,age,setAge,answers,setAnswer,urgentSeen,setUrgentSeen,observedBy,setObservedBy,broughtBy,setBroughtBy,visitNotes,setVisitNotes}}>{children}</Context.Provider>;
 }
