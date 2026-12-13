@@ -4,7 +4,10 @@ import { lostSkillQuestion, type Localized, translatorNote, conditionLabel, cond
 // No observation is ever included in an external URL.
 export const whatsappUrl = 'https://wa.me/';
 
-export type PrepInput = {language: Language; note: string; category: Category; history: number | null; timeline: number | null; age?: number | null; answers?: Answers; observedBy?: number | null; broughtBy?: number | null};
+export type PrepInput = {language: Language; note: string; category: Category; history: number | null; timeline: number | null; age?: number | null; answers?: Answers; observedBy?: number | null; broughtBy?: number | null; visitNotes?: string};
+// The fixed label for the caregiver's own after-visit reminders. They are never a record of what the clinic decided.
+export const visitNotesLabel: Localized = ['Caregiver’s own notes after visit (not an official medical record or diagnosis)', 'Mulaqat ke baad caregiver ke apne notes (yeh sarkari medical record ya tashkhees nahi)', 'ملاقات کے بعد نگہداشت کرنے والے کے اپنے نوٹس (یہ سرکاری طبی ریکارڈ یا تشخیص نہیں)'];
+export const VISIT_NOTES_MAX = 1000;
 // A QR above this size is too dense to scan from a phone screen.
 export const QR_MAX_BYTES = 1800;
 // Card text for the on-device QR: the same card in compact form, or null when it cannot fit.
@@ -45,6 +48,8 @@ export function createPrepSummary(input: PrepInput, options: {compact?: boolean}
     t('Pending clinical review', 'Clinical review baqi hai', 'طبی جائزہ باقی ہے'),
     ...(options.compact ? [] : [[localize(openingHeading, language), ...createOpeningWords(input)].join('\n'), ...(createClinicEnglish(input) ? [`For the clinic (English): ${createClinicEnglish(input)}`] : [])]),
     ...createDoctorQuestions(input).map(q => `• ${localize(q, language)}`),
+    // After-visit reminders stay out of the QR: that code is for the doctor before and during the visit.
+    ...(!options.compact && input.visitNotes?.trim() ? [`${localize(visitNotesLabel, language)}:\n${input.visitNotes.trim()}\n${t('Pending clinical review', 'Clinical review baqi hai', 'طبی جائزہ باقی ہے')}`] : []),
     ...(options.compact ? [localize(shortNotice, language)] : [localize(sourceNote, language), sourceUrl, localize(safety, language)]),
     ...(hasUrgentWords(note) ? [localize(options.compact ? shortUrgent : emergency, language)] : []),
   ].join(options.compact ? '\n' : '\n\n');
@@ -103,12 +108,13 @@ export function createHandoffCard(input: PrepInput, language: Language): string[
   ];
 }
 type Localized3 = readonly [string, string, string];
-// The 30-second doctor view: only what was written or chosen, plus the first three questions.
+// The 30-second doctor view: only what was written or chosen, what is still unknown, plus the first three questions.
 export function createQuickView(input: PrepInput) {
-  const {language, note, history, timeline, age = null} = input;
+  const {language, note, history, timeline, age = null, answers = {}} = input;
+  const unknowns = intakeQuestions.map(item => ({label: localize(item.label, language), kind: answers[item.id]?.kind, text: answerText(item, answers[item.id], language)})).filter(fact => !fact.text || fact.kind === 'unknown').map(fact => `${fact.label}: ${fact.text ?? localize(notAnswered, language)}`);
   const unknown = localize(['Not specified', 'Nahi bataya', 'نہیں بتایا'], language);
   const pick = (list: readonly Localized3[], index: number | null) => { const found = index !== null ? list[index] : undefined; return found ? localize(found, language) : unknown; };
-  return {observation: note, age: pick(ageOptions, age), duration: pick(timelineOptions, timeline), prior: pick(historyOptions, history), handoff: createHandoffLine(input, language), questions: createDoctorQuestions(input).slice(0, 3).map(q => localize(q, language))};
+  return {observation: note, age: pick(ageOptions, age), duration: pick(timelineOptions, timeline), prior: pick(historyOptions, history), handoff: createHandoffLine(input, language), unknowns, questions: createDoctorQuestions(input).slice(0, 3).map(q => localize(q, language))};
 }
 // Questions for the doctor: the topic's own, then what happens next. A lost-skill question is added only when the caregiver said the child could do this before.
 export function createDoctorQuestions(input: PrepInput): Localized[] {

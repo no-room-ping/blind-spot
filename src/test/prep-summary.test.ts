@@ -151,7 +151,7 @@ describe('Handoff, doctor view and visit checklist', () => {
 });
 
 import { createDoctorQuestions } from '@/lib/prep-summary';
-import { followUpQuestions, generalQuestions, lostSkillQuestion } from '@/lib/blind-spot';
+import { followUpQuestions, generalQuestions, lostSkillQuestion, notAnswered } from '@/lib/blind-spot';
 describe('Questions for the doctor', () => {
   const q = {language:'en' as const, note:'My child cannot sit without support.', category:'auto' as const, timeline:null};
   it('ends every topic with what happens next, when to worry and when to return', () => {
@@ -165,5 +165,28 @@ describe('Questions for the doctor', () => {
   });
   it('gives general questions, not a topic\'s, for a short common illness', () => {
     expect(createDoctorQuestions({...q, note:'2-3 din se bukhar aur khansi', category:'motor', history:null})).toEqual(generalQuestions);
+  });
+});
+
+describe('Caregiver notes after the visit and unknowns in the 30-second view', () => {
+  const base = {language:'en' as const, note:'My child cannot sit without support.', category:'motor' as const, history:0, timeline:1, age:2};
+  const label = 'Caregiver’s own notes after visit (not an official medical record or diagnosis)';
+  it('adds the notes to the card text under the fixed label, exactly as written, with Pending clinical review', () => {
+    const text = createPrepSummary({...base, visitNotes:'Bring the vaccination card next time.'});
+    expect(text).toContain(`${label}:\nBring the vaccination card next time.\nPending clinical review`);
+  });
+  it('leaves the notes section out when nothing was written, and never puts the notes in the QR', () => {
+    expect(createPrepSummary(base)).not.toContain(label);
+    expect(createPrepSummary({...base, visitNotes:'   '})).not.toContain(label);
+    expect(createQrText({...base, visitNotes:'Bring the vaccination card next time.'})).not.toContain('vaccination card next time');
+  });
+  it('lists unanswered and unknown health details in the 30-second view, and drops the ones that were answered', () => {
+    const first = intakeQuestions[0]!;
+    expect(createQuickView(base).unknowns).toHaveLength(intakeQuestions.length);
+    expect(createQuickView(base).unknowns[0]).toBe(`${first.label[0]}: ${notAnswered[0]}`);
+    expect(createQuickView({...base, answers:{[first.id]:{kind:'unknown'}}}).unknowns).toHaveLength(intakeQuestions.length);
+    const answered = createQuickView({...base, answers:{[first.id]:{kind:'text', text:'Penicillin'}}}).unknowns;
+    expect(answered).toHaveLength(intakeQuestions.length - 1);
+    expect(answered.join(' ')).not.toContain('Penicillin');
   });
 });

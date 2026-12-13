@@ -6,7 +6,7 @@ import { BrandLogo } from '@/components/blind-spot/brand-logo';
 import { RetroPhone } from '@/components/blind-spot/retro-phone';
 import { sourceUrl, headlineSourceUrl, whoRareUrl, eurordisRareUrl, dawnRegistryUrl, localize, safety, emergency, emergencyContacts, emergencyContactsSource, hasUrgentWords, type Language, type Category, type Answer, type Answers } from '@/lib/blind-spot';
 
-type State = {language: Language; setLanguage: (v: Language) => void; note: string; setNote: (v: string) => void; category: Category; setCategory: (v: Category) => void; history: number | null; setHistory: (v: number) => void; timeline: number | null; setTimeline: (v: number) => void; age: number | null; setAge: (v: number) => void; answers: Answers; setAnswer: (id: string, answer: Answer) => void; urgentSeen: boolean; setUrgentSeen: (v: boolean) => void; observedBy: number | null; setObservedBy: (v: number) => void; broughtBy: number | null; setBroughtBy: (v: number) => void};
+type State = {language: Language; setLanguage: (v: Language) => void; note: string; setNote: (v: string) => void; category: Category; setCategory: (v: Category) => void; history: number | null; setHistory: (v: number) => void; timeline: number | null; setTimeline: (v: number) => void; age: number | null; setAge: (v: number) => void; answers: Answers; setAnswer: (id: string, answer: Answer) => void; urgentSeen: boolean; setUrgentSeen: (v: boolean) => void; observedBy: number | null; setObservedBy: (v: number) => void; broughtBy: number | null; setBroughtBy: (v: number) => void; visitNotes: string; setVisitNotes: (v: string) => void};
 // One context for the life of the page: a live edit re-runs this file, and a fresh context would not match the provider already on screen.
 const contextStore = globalThis as typeof globalThis & {__blindSpotContext?: ReturnType<typeof createContext<State | null>>};
 const Context = (contextStore.__blindSpotContext ??= createContext<State | null>(null));
@@ -17,10 +17,12 @@ export function BlindSpotProvider({children}: {children: ReactNode}) {
   const setNote = (v: string) => { setNoteText(v); if (!hasUrgentWords(v)) setUrgentSeen(false); }; const [category,setCategory] = useState<Category>('auto');
   const [history,setHistory] = useState<number | null>(null); const [timeline,setTimeline] = useState<number | null>(null); const [age,setAge] = useState<number | null>(null);
   const [observedBy,setObservedBy] = useState<number | null>(null); const [broughtBy,setBroughtBy] = useState<number | null>(null);
+  // The caregiver's own reminders after a visit; kept in memory only, like the observation.
+  const [visitNotes,setVisitNotes] = useState('');
   const [answers,setAnswers] = useState<Answers>({}); const setAnswer = (id: string, answer: Answer) => setAnswers(all => ({...all, [id]: answer}));
   useEffect(() => { void registerOffline(); },[]);
   useEffect(() => {document.documentElement.lang = language === 'roman' ? 'ur-Latn' : language; document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr';},[language]);
-  return <Context.Provider value={{language,setLanguage,note,setNote,category,setCategory,history,setHistory,timeline,setTimeline,age,setAge,answers,setAnswer,urgentSeen,setUrgentSeen,observedBy,setObservedBy,broughtBy,setBroughtBy}}>{children}</Context.Provider>;
+  return <Context.Provider value={{language,setLanguage,note,setNote,category,setCategory,history,setHistory,timeline,setTimeline,age,setAge,answers,setAnswer,urgentSeen,setUrgentSeen,observedBy,setObservedBy,broughtBy,setBroughtBy,visitNotes,setVisitNotes}}>{children}</Context.Provider>;
 }
 export function useBlindSpot() { const ctx = useContext(Context); if (!ctx) throw new Error('Blind Spot provider missing'); return {...ctx, t: (en: string, roman: string, ur: string) => localize([en,roman,ur],ctx.language)}; }
 
