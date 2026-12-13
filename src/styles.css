@@ -1154,14 +1154,16 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
   :is(a, button):active svg:is(.lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right) { translate: none; }
 }
 
-/* The gold line beside a small heading draws itself in, rests, then swipes away, over and over. */
-.eyebrow::before { background: linear-gradient(var(--gold), var(--gold)) no-repeat left center / 100% 100%; animation: line-swipe 3.6s ease-in-out infinite; }
-[dir='rtl'] .eyebrow::before { transform: scaleX(-1); }
-@keyframes line-swipe {
-  0% { background-size: 0% 100%; background-position: left center; }
-  28% { background-size: 100% 100%; background-position: left center; }
-  72% { background-size: 100% 100%; background-position: right center; }
-  100% { background-size: 0% 100%; background-position: right center; }
+/* The gold line stays still like a wall; when the page opens, the words slide out from behind it, once. */
+.eyebrow { animation: words-from-wall 1100ms cubic-bezier(0.22, 0.8, 0.3, 1) 250ms both; }
+[dir='rtl'] .eyebrow { animation-name: words-from-wall-rtl; }
+@keyframes words-from-wall {
+  from { clip-path: inset(-4px calc(100% - 28px) -4px 0); }
+  to { clip-path: inset(-4px 0 -4px 0); }
+}
+@keyframes words-from-wall-rtl {
+  from { clip-path: inset(-4px 0 -4px calc(100% - 28px)); }
+  to { clip-path: inset(-4px 0 -4px 0); }
 }
 /* The heart on the cover photo's label fills with gold and beats while the pointer is on it. */
 .cover-photo figcaption svg { transition: fill 220ms ease; transform-origin: center; }
@@ -1174,7 +1176,7 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
   60% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .eyebrow::before { animation: none; }
+  .eyebrow { animation: none; }
   .cover-photo figcaption:is(:hover, :active) svg { animation: none; }
 }
 
