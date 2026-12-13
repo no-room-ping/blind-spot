@@ -814,6 +814,39 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .policy-card-head > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--gold); flex-shrink: 0; }
 .policy-card h2 { font-size: 22px; line-height: 1.3; color: var(--primary-deep); }
 [dir='rtl'] .policy-card h2 { line-height: 1.8; }
+/* Each privacy card's round badge acts out its picture while the pointer is on the card. */
+.policy-card { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 260ms ease; }
+.policy-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -18px color-mix(in oklch, var(--primary-deep) 45%, transparent); }
+.policy-card-head > span { position: relative; }
+.policy-card-head > span svg { transform-origin: center; }
+.policy-card-head > span::after { content: ''; position: absolute; pointer-events: none; opacity: 0; }
+/* Map pin hops up and a dot marks the spot beneath it. */
+.policy-card:hover .policy-icon-pin svg { animation: badge-hop 900ms ease-in-out infinite; }
+.policy-icon-pin::after { left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--gold); }
+.policy-card:hover .policy-icon-pin::after { animation: badge-dot 900ms ease-in-out infinite; }
+/* Pen scribbles and leaves a line. */
+.policy-card:hover .policy-icon-pen svg { animation: badge-write 800ms ease-in-out infinite; }
+.policy-icon-pen::after { left: 11px; bottom: 8px; width: 22px; height: 2px; border-radius: 2px; background: var(--gold); transform-origin: left center; }
+.policy-card:hover .policy-icon-pen::after { animation: badge-line 1600ms ease-out infinite; }
+/* Microphone and speaker send out rings of sound. */
+.policy-icon-mic::after, .policy-icon-voice::after { inset: 0; border-radius: 50%; border: 2px solid var(--gold); }
+.policy-card:hover .policy-icon-mic svg { animation: badge-pulse 900ms ease-in-out infinite; }
+.policy-card:hover .policy-icon-mic::after { animation: badge-ring 1200ms ease-out infinite; }
+.policy-card:hover .policy-icon-voice svg { animation: badge-speak 700ms ease-in-out infinite; }
+.policy-card:hover .policy-icon-voice::after { animation: badge-ring 900ms ease-out infinite; }
+/* Clipboard tips and hops like a card being handed over. */
+.policy-card:hover .policy-icon-card svg { animation: badge-hand 1000ms ease-in-out infinite; }
+/* Padlock rattles, then sits still, as if being checked. */
+.policy-card:hover .policy-icon-lock svg { animation: badge-lock 1400ms ease-in-out infinite; transform-origin: 50% 20%; }
+@keyframes badge-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-6px); } 70% { transform: translateY(-4px); } }
+@keyframes badge-dot { 0%, 100% { opacity: 0; transform: scale(0.2); } 45%, 70% { opacity: 1; transform: scale(1); } }
+@keyframes badge-write { 0%, 100% { transform: translate(-2px, 1px) rotate(-8deg); } 50% { transform: translate(3px, -1px) rotate(6deg); } }
+@keyframes badge-line { 0% { opacity: 1; transform: scaleX(0); } 70% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+@keyframes badge-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+@keyframes badge-speak { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(-6deg); } }
+@keyframes badge-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes badge-hand { 0%, 100% { transform: none; } 30% { transform: translateY(-4px) rotate(-10deg); } 65% { transform: translateY(-2px) rotate(8deg); } }
+@keyframes badge-lock { 0%, 50%, 100% { transform: none; } 8%, 24%, 40% { transform: rotate(-13deg); } 16%, 32% { transform: rotate(13deg); } }
 .policy-card p { font-size: 15px; line-height: 1.8; color: var(--muted-foreground); }
 @media (max-width: 1000px) { .policy-banner .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 56px; } }
 @media (max-width: 760px) {
@@ -944,6 +977,8 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }
   .voice-dot, .voice-spin { animation: none; }
+  .policy-card, .policy-card:hover { transition: none; transform: none; }
+  .policy-card:hover .policy-card-head > span svg, .policy-card:hover .policy-card-head > span::after { animation: none; }
   .headline-domains span, .headline-domains span:hover { transition: none; transform: none; }
   .headline-domains span:hover svg, .domain-hearing:hover .sound-lines b { animation: none; }
   .brand-heart { animation: none; }
