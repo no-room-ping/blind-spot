@@ -1,4 +1,5 @@
 # Blind Spot — current work
+- [x] 12.7% counts up from 0 when scrolled to; footer phone shakes like ringing with ⚡ sparks (silent).
 - [x] Home fact cards deal out like a deck with a springy landing and lift under the pointer; cozy soft note on every button.
 - [ ] Listen to the button sound and watch the card deal on a real phone — waits on the owner; the sandbox has no speakers.
 - [x] Calm, realistic female read-aloud voice on the handoff card, replayable offline once made, with a save-audio button.

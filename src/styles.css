@@ -380,7 +380,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px sol
 .context-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 24px; }
 .stat-card { background: var(--primary-deep); color: var(--primary-foreground); border-radius: 8px; padding: 32px; border-bottom: 5px solid var(--gold); }
 .stat-number { font-family: var(--font-serif); font-size: 84px; line-height: 1; font-weight: 600; color: var(--gold); }
-.stat-number span { font-size: 44px; }
+.stat-number bdi { font-variant-numeric: tabular-nums; }
+.stat-number .stat-percent { font-size: 44px; }
 .stat-card p { font-size: 16px; line-height: 1.7; margin: 16px 0 22px; }
 .stat-card a { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .domains-card { border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 32px; box-shadow: var(--soft-shadow); }
@@ -721,6 +722,17 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 .emergency-intro { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
 .emergency-intro .retro-phone { grid-row: 1 / 4; width: 92px; height: 92px; align-self: center; }
 .emergency-intro > :not(svg) { grid-column: 2; }
+/* The phone rings (silently) when scrolled to: the handset rattles in two bursts and sparks flash beside it. */
+.retro-phone { overflow: visible; }
+.retro-phone .phone-handset, .retro-phone .phone-spark { transform-box: fill-box; transform-origin: center; }
+.retro-phone .phone-spark { fill: var(--gold); stroke: var(--primary-deep); stroke-width: 1.2; stroke-linejoin: round; opacity: 0; }
+.retro-phone.ringing { animation: phone-ring 1900ms ease-in-out both; transform-origin: 50% 85%; }
+.retro-phone.ringing .phone-handset { animation: handset-rattle 1900ms linear both; }
+.retro-phone.ringing .phone-spark { animation: spark-bang 1900ms ease-out both; }
+.retro-phone.ringing .phone-spark.late { animation-delay: 110ms; }
+@keyframes phone-ring { 0%, 42%, 54%, 100% { transform: none; } 5%, 15%, 25%, 35%, 59%, 69%, 79%, 89% { transform: rotate(-4deg); } 10%, 20%, 30%, 40%, 64%, 74%, 84%, 94% { transform: rotate(4deg); } }
+@keyframes handset-rattle { 0%, 42%, 54%, 100% { transform: none; } 4%, 12%, 20%, 28%, 36%, 58%, 66%, 74%, 82%, 90% { transform: translateY(-3px) rotate(-7deg); } 8%, 16%, 24%, 32%, 40%, 62%, 70%, 78%, 86%, 94% { transform: translateY(-2px) rotate(7deg); } }
+@keyframes spark-bang { 0%, 44%, 52%, 100% { opacity: 0; transform: scale(0.3); } 6%, 22%, 38%, 58%, 74%, 90% { opacity: 1; transform: scale(1.5) rotate(-12deg); } 14%, 30%, 66%, 82% { opacity: 0.55; transform: scale(0.9) rotate(10deg); } }
 .emergency-intro > a { justify-self: start; }
 .phone-body, .phone-handset { fill: var(--primary); stroke: var(--primary-deep); stroke-width: 2; stroke-linejoin: round; }
 .phone-handset { fill: var(--primary-deep); }
@@ -887,6 +899,7 @@ a.clinic-contact:hover bdi { text-decoration: underline; text-decoration-color: 
 @media (prefers-reduced-motion: reduce) {
   button, a { transition: none; }
   .voice-dot, .voice-spin { animation: none; }
+  .retro-phone.ringing, .retro-phone.ringing * { animation: none; }
   .rare-stat, .rare-stat > svg { transition: none; }
   .rare-stat:hover, .rare-stat:focus-visible, .rare-stat:hover > svg, .rare-stat:focus-visible > svg { transform: none; }
 }
